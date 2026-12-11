@@ -1,0 +1,42 @@
+[vite] connecting...
+[vite] connected.
+%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+Render App: 1
+Cálculo de catálogo: 1
+Catálogo: 20.179931640625 ms
+Render Summary: 1
+Render ProductList: 1
+[Profiler] Summary | mount | 0.40 ms
+[Profiler] ProductList | mount | 1.90 ms
+Failed to load resource: the server responded with a status of 404 (Not Found)
+----- 5 clics en "Cambiar padre +1" -----
+Render App: 2
+Cálculo de catálogo: 2
+Catálogo: 18.81787109375 ms
+Render ProductList: 2
+[Profiler] Summary | update | 0.00 ms
+[Profiler] ProductList | update | 1.70 ms
+Render App: 3
+Cálculo de catálogo: 3
+Catálogo: 19.06005859375 ms
+Render ProductList: 3
+[Profiler] Summary | update | 0.00 ms
+[Profiler] ProductList | update | 1.40 ms
+Render App: 4
+Cálculo de catálogo: 4
+Catálogo: 19.34619140625 ms
+Render ProductList: 4
+[Profiler] Summary | update | 0.00 ms
+[Profiler] ProductList | update | 1.50 ms
+Render App: 5
+Cálculo de catálogo: 5
+Catálogo: 19.028076171875 ms
+Render ProductList: 5
+[Profiler] Summary | update | 0.00 ms
+[Profiler] ProductList | update | 1.40 ms
+Render App: 6
+Cálculo de catálogo: 6
+Catálogo: 19.051025390625 ms
+Render ProductList: 6
+[Profiler] Summary | update | 0.00 ms
+[Profiler] ProductList | update | 1.20 ms
