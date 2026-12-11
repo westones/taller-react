@@ -20,7 +20,7 @@ function calculate(products: Product[], category: string) {
   const items = products.filter(p => category === 'Todos' || p.category === category);
   // Carga artificial y determinista para el taller. No usar en producción.
   let checksum = 0;
-  for(let i=0;i<3500000;i++) checksum += Math.sqrt((i%997)+items.length);
+  for(let i=0;i<15000000;i++) checksum += Math.sqrt((i%997)+items.length);
   const total = items.reduce((sum,p)=>sum+p.price,0);
   console.timeEnd('Catálogo');
   return {items,total,checksum:Math.round(checksum),ms:performance.now()-start};
