@@ -124,9 +124,17 @@ Los dos cambios fueron temporales y luego dejé el código como estaba.
 | + useMemo | 19,63 | No ejecutado | No procede |
 | + useCallback | 19,28 | No ejecutado | No procede |
 
-## Pendiente
+## Fase 5: validación final
 
-Validación final (fase 5) y respuestas Q16–Q17.
+Comprobado con la versión final: el reloj no provoca nuevos cálculos del catálogo, al cambiar de categoría se actualizan productos y estadísticas, y al añadir productos la cesta sube sin recalcular. `npm run typecheck` y `npm run build` terminan sin errores.
+
+**Q16.** Cada optimización quitó una columna de la tabla A: `memo` quitó Summary, `useMemo` quitó `calculate` y `useCallback` quitó ProductList. App se sigue ejecutando 5 veces porque su estado `seconds` cambia de verdad, y eso no se puede ni se debe evitar. El coste que se queda es el primer cálculo al cargar, de unos 19–20 ms en todas las fases. Las desviaciones de la tabla B (entre 19,28 y 20,18 ms en la carga, y la media de memo un poco por encima de la inicial) son ruido del equipo: `memo` no toca `calculate`, así que no podía bajar ese tiempo.
+
+**Q17.**
+- `memo`: las filas de una tabla larga que solo cambian si cambian sus datos.
+- `useMemo`: filtrar y ordenar una lista grande de pedidos según un filtro.
+- `useCallback`: el manejador de borrar que se pasa a cada fila memorizada de esa tabla.
+- Cuándo no compensa: un formulario pequeño con tres campos. Memorizar añade código y dependencias que hay que mantener, y no se notaría ninguna mejora.
 
 ## Fuentes consultadas
 
