@@ -1,10 +1,12 @@
-# Taller React: rendimiento y referencias
+# Taller React: rendimiento
 
 ## Autor y repositorio
 
 - Nombre: Juan Manuel Barbosa Camacho
 - Grupo: 2.º DAW
-- Repositorio: _[URL del repositorio]_
+- Repositorio: https://github.com/westones/taller-react
+
+Sigo la versión 4 de la guía (subida el 14/12). En ella el buscador queda fuera del taller, así que no lo he tocado, y se conserva la numeración original de las cuestiones: Q12–Q15 y Q18 no se responden. Como ya había empezado, mantengo mis mediciones y las evidencias del diagnóstico inicial sin cambios, como indica la guía.
 
 ## Entorno e instalacion
 
@@ -16,7 +18,7 @@ npm run dev
 npm run build
 ```
 
-Subí la carga artificial de 3.500.000 a 15.000.000 iteraciones antes de medir, porque con el valor original el cálculo tardaba solo unos 5 ms. La dejé igual durante todo el taller.
+Subí la carga artificial de 3.500.000 a 15.000.000 iteraciones antes de medir, porque con el valor original el cálculo tardaba solo unos 5 ms. La dejé igual durante todo el taller. La guía v4 propone una carga de 2 a 3 segundos, pero cuando se publicó ya tenía las mediciones hechas con este límite (unos 19 ms por cálculo), así que lo mantengo para no repetir el diagnóstico inicial.
 
 Para que los 5 clics fueran iguales en todas las fases, los repetí con un pequeño script. Recargué la página antes de cada medición.
 
@@ -32,7 +34,7 @@ Con 5 clics se ejecuta todo 5 veces: App, calculate, Summary y ProductList. Cada
 
 **Q2.** No. El cálculo es ejecutar el código, el render es cuando React ejecuta el componente para obtener el JSX y el commit es cuando cambia el DOM. Summary se renderiza, pero como su JSX es igual, su DOM no cambia.
 
-**Q3.** Si no se ejecuta no hay nada que medir, así que no se puede decir que tarde 0 ms. Dos mediciones salen distintas porque el ordenador no siempre está igual de ocupado.
+**Q3.** a) Si no se ejecuta no hay nada que medir, así que no se puede decir que tarde 0 ms. b) Dos mediciones salen distintas porque el ordenador no siempre está igual de ocupado.
 
 ## Fase 2: memo
 
@@ -58,15 +60,26 @@ Ahora el cálculo solo se repite al cambiar de categoría. Probé las cuatro y l
 
 ![Consola useMemo](evidencias/fase3-useMemo-consola.png)
 
-**Q6.** `memo` evita ejecutar un componente; `useMemo` guarda un valor calculado.
+### Experimentos con las dependencias y la tarjeta
 
-**Q7.** Con `[]`, al elegir Audio seguían saliendo los 1200 productos, porque el cálculo no se repetía. Poner `seconds` haría que se calculase en cada segundo, que es justo lo que queremos evitar.
+Cambié las dependencias de forma temporal y luego las dejé como estaban:
 
-**Q8.** Porque `add` sigue siendo una función nueva en cada render.
+- Con `[]`: al pasar por Audio, Hogar y Audio la página seguía mostrando 1200 productos y no salía ningún `Cálculo de catálogo` nuevo.
+- Con `[category, seconds]`: cada uno de los 5 clics de «Cambiar padre +1» volvió a calcular (el contador llegó a 6).
+- Tarjeta «Último cálculo»: tras 3 clics de reloj seguía en 19,70 ms y no apareció una línea `Catálogo` nueva. Al elegir Audio cambió a 19,10 ms.
+- Todos → Audio → Hogar → Audio: al volver a Audio se calculó otra vez (`Cálculo de catálogo: 4`).
 
-## Resultados: tablas A, B y C
+![Experimentos useMemo](evidencias/fase3-experimentos-consola.png)
 
-Entrega parcial: tablas con las fases hechas hasta ahora. Faltan useCallback y la tabla C.
+**Q6.** `memo` evita ejecutar un componente si sus props no cambian; `useMemo` guarda el resultado de un cálculo dentro de un componente que sí se ejecuta. La tarjeta muestra `result.ms`, que es parte del objeto guardado: con el reloj React devuelve el mismo objeto, así que el tiempo no cambia (es el del último cálculo real, no una medición nueva). Al cambiar la categoría la dependencia cambia, se calcula de nuevo y llega un `ms` nuevo.
+
+**Q7.** Con `[]` los datos se quedaron obsoletos: siempre 1200 productos aunque cambiase la categoría. Con `seconds` volvió a calcular en cada clic, como al principio. Al volver a Audio también recalculó, porque `useMemo` solo guarda el último resultado, no uno por categoría. Las dependencias correctas son `[category]`: es el único valor reactivo que usa el cálculo. `PRODUCTS` es una constante de fuera del componente.
+
+**Q8.** Porque `memo` compara todas las props. `items` ya es el mismo array, pero `onAdd` recibe `add`, que es una función nueva en cada render de App.
+
+## Resultados: tablas A y B
+
+Entrega parcial: tablas con las fases hechas hasta ahora. Falta la fila de useCallback.
 
 **Tabla A.** Ejecuciones adicionales tras 5 clics
 
@@ -76,19 +89,19 @@ Entrega parcial: tablas con las fases hechas hasta ahora. Faltan useCallback y l
 | memo | 5 | 5 | 0 | 5 |
 | + useMemo | 5 | 0 | 0 | 5 |
 
-**Tabla B.** Tiempos de cálculo (ms)
+**Tabla B.** Duración del cálculo (ms)
 
-| Fase | Primer cálculo | 5 clics | Media |
+| Fase | Carga inicial (ms) | Tiempos tras clics 1–5 (ms) | Media de los cálculos de los clics (ms) |
 |---|---:|---|---:|
 | Inicial | 19,53 | 19,31 · 18,60 · 19,47 · 18,78 · 18,51 | 18,94 |
 | memo | 20,18 | 18,82 · 19,06 · 19,35 · 19,03 · 19,05 | 19,06 |
-| + useMemo | 19,63 | No ejecutado | No ejecutado |
+| + useMemo | 19,63 | No ejecutado | No procede |
 
 ## Pendiente
 
-Fase 4 (useCallback), fase 5 (useRef), pruebas finales y respuestas Q9–Q18.
+Fase 4 (useCallback), validación final y respuestas Q9–Q11 y Q16–Q17.
 
 ## Fuentes consultadas
 
-- Documentación de React: memo, useMemo, useCallback, useRef y Profiler (es.react.dev).
+- Documentación de React: memo, useMemo y useCallback (es.react.dev).
 - Me apoyé en una IA (Claude) como ayuda durante el taller, sobre todo para aplicar los cambios de cada fase y automatizar los clics de las mediciones. Los datos son de mi equipo y están en `evidencias/`.
