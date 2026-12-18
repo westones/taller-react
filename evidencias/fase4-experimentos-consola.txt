@@ -1,0 +1,65 @@
+### Actividad 4.2 · añadir 3 productos
+Render App: 1
+Cálculo de catálogo: 1
+Catálogo: 19.84814453125 ms
+Render Summary: 1
+Render ProductList: 1
+----- Cesta inicial: 0 -----
+Render App: 2
+Render App: 3
+Render App: 4
+----- Cesta tras añadir 3 productos: 3 -----
+
+### Actividad 4.2 · reloj automático ~5 s (ensayo aparte)
+Render App: 1
+Cálculo de catálogo: 1
+Catálogo: 19.47802734375 ms
+Render Summary: 1
+Render ProductList: 1
+----- Inicio reloj automático ~5 s -----
+Render App: 2
+Render App: 3
+Render App: 4
+Render App: 5
+Render App: 6
+Render App: 7
+Render App: 8
+----- Reloj pausado en 5 s -----
+
+### Actividad 4.3 · Experimento A: items={[...result.items]} (temporal)
+Render App: 1
+Cálculo de catálogo: 1
+Catálogo: 19.55419921875 ms
+Render Summary: 1
+Render ProductList: 1
+----- 5 clics en "Cambiar padre +1" -----
+Render App: 2
+Render ProductList: 2
+Render App: 3
+Render ProductList: 3
+Render App: 4
+Render ProductList: 4
+Render App: 5
+Render ProductList: 5
+Render App: 6
+Render ProductList: 6
+----- Reloj final: 5 s -----
+
+### Actividad 4.4 · Experimento B: ProductList sin memo (temporal)
+Render App: 1
+Cálculo de catálogo: 1
+Catálogo: 20.261962890625 ms
+Render Summary: 1
+Render ProductList: 1
+----- 5 clics en "Cambiar padre +1" -----
+Render App: 2
+Render ProductList: 2
+Render App: 3
+Render ProductList: 3
+Render App: 4
+Render ProductList: 4
+Render App: 5
+Render ProductList: 5
+Render App: 6
+Render ProductList: 6
+----- Reloj final: 5 s -----

@@ -77,9 +77,34 @@ Cambié las dependencias de forma temporal y luego las dejé como estaban:
 
 **Q8.** Porque `memo` compara todas las props. `items` ya es el mismo array, pero `onAdd` recibe `add`, que es una función nueva en cada render de App.
 
-## Resultados: tablas A y B
+## Fase 4: useCallback
 
-Entrega parcial: tablas con las fases hechas hasta ahora. Falta la fila de useCallback.
+```tsx
+const add = useCallback((id: number) => setCart(previous => [...previous, id]), []);
+```
+
+Ahora ProductList tampoco se ejecuta con los clics de reloj: con los 5 clics solo se ejecuta App. Añadí tres productos y la cesta pasó de 0 a 3 sin recalcular el catálogo. Con el reloj automático (unos 5 s) App se ejecutó 7 veces (5 segundos más iniciar y pausar, que cambian `clock`) y no hubo ningún cálculo nuevo. Al cambiar de categoría los datos se siguen actualizando.
+
+![Consola useCallback](evidencias/fase4-useCallback-consola.png)
+
+![Interfaz con la cesta a 3](evidencias/fase4-useCallback-interfaz.png)
+
+### Experimentos A y B
+
+Los dos cambios fueron temporales y luego dejé el código como estaba.
+
+- **A.** Con `items={[...result.items]}`, `calculate` no se repitió, pero ProductList se ejecutó 5 veces (contador de 1 a 6).
+- **B.** Quitando `memo` a ProductList, manteniendo `useMemo` y `useCallback`, ProductList también se ejecutó 5 veces.
+
+![Pruebas y experimentos useCallback](evidencias/fase4-experimentos-consola.png)
+
+**Q9.** `useCallback` guarda la misma referencia de la función entre renders; no la ejecuta ni guarda lo que devuelve. El array de dependencias queda vacío porque `add` no usa ningún valor del render: `setCart` es estable y la cesta anterior llega como `previous` con la actualización funcional. Si usara `setCart([...cart, id])`, tendría que poner `cart` en las dependencias y la función cambiaría con cada producto añadido.
+
+**Q10.** En A, `[...result.items]` crea un array nuevo en cada render aunque tenga los mismos productos, así que para `memo` la prop `items` cambia (`Object.is` da `false`). En B no hay nadie que compare las props, así que el hijo se ejecuta siempre que se ejecuta App. Hacen falta las dos cosas: props estables y `memo` en el hijo.
+
+**Q11.** Porque también tiene un coste (guardar la función y comparar las dependencias) y hace el código más difícil de leer. Solo sirve cuando la función llega a un componente con `memo` o es dependencia de otro hook; en un botón normal no cambia nada.
+
+## Resultados: tablas A y B
 
 **Tabla A.** Ejecuciones adicionales tras 5 clics
 
@@ -88,6 +113,7 @@ Entrega parcial: tablas con las fases hechas hasta ahora. Falta la fila de useCa
 | Inicial | 5 | 5 | 5 | 5 |
 | memo | 5 | 5 | 0 | 5 |
 | + useMemo | 5 | 0 | 0 | 5 |
+| + useCallback | 5 | 0 | 0 | 0 |
 
 **Tabla B.** Duración del cálculo (ms)
 
@@ -96,10 +122,11 @@ Entrega parcial: tablas con las fases hechas hasta ahora. Falta la fila de useCa
 | Inicial | 19,53 | 19,31 · 18,60 · 19,47 · 18,78 · 18,51 | 18,94 |
 | memo | 20,18 | 18,82 · 19,06 · 19,35 · 19,03 · 19,05 | 19,06 |
 | + useMemo | 19,63 | No ejecutado | No procede |
+| + useCallback | 19,28 | No ejecutado | No procede |
 
 ## Pendiente
 
-Fase 4 (useCallback), validación final y respuestas Q9–Q11 y Q16–Q17.
+Validación final (fase 5) y respuestas Q16–Q17.
 
 ## Fuentes consultadas
 
